@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@plugin "@tailwindcss/typography";
+
+@theme inline {
+  --font-sans: 'Cairo', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+  
+  --color-background: #050505;
+  --color-foreground: #eeeeee;
+  
+  --color-primary: #00ff41;
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    background-color: #050505;
+    background-image: 
+      linear-gradient(to right, rgba(0,255,65,0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0,255,65,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: center center;
+  }
+}
+
+@layer utilities {
+  .glow-box {
+    box-shadow: 0 0 30px rgba(0, 255, 65, 0.05), inset 0 0 20px rgba(0, 255, 65, 0.02);
+    border: 1px solid rgba(0, 255, 65, 0.15);
+  }
+  
+  .scanline {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .scanline::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.4) 51%);
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 50;
+  }
+  
+  .radar-sweep {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(from 0deg at 50% 50%, transparent 0deg, rgba(0, 255, 65, 0.05) 60deg, transparent 60deg);
+    transform-origin: center;
+    animation: sweep 10s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+  
+  @keyframes sweep {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeInDown {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .animate-fade-in-down {
+    animation: fadeInDown 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}
