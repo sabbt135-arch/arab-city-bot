@@ -2,7 +2,11 @@ modules = ["nodejs-24"]
 
 [deployment]
 router = "application"
-deploymentTarget = "autoscale"
+deploymentTarget = "vm"
+run = ["node", "artifacts/discord-bot/bot.js"]
+
+[deployment.build]
+args = ["pnpm", "install", "--frozen-lockfile"]
 
 [deployment.postBuild]
 args = ["pnpm", "store", "prune"]
