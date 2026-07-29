@@ -9,6 +9,16 @@ import {
   REST,
   Routes,
 } from "discord.js";
+import { createServer } from "http";
+
+// سيرفر صغير يخلّي البوت صاحي 24/7
+const PORT = process.env.PORT || 3000;
+createServer((req, res) => {
+  res.writeHead(200);
+  res.end("✅ البوت شغّال");
+}).listen(PORT, () => {
+  console.log(`🌐 Keep-alive server on port ${PORT}`);
+});
 
 const TOKEN = process.env.DISCORD_BOT_TOKEN;
 if (!TOKEN) {
